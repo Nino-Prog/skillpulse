@@ -1,0 +1,27 @@
+version: 2
+sources:
+  - name: raw_skills
+    schema: "{{ var('raw_schema', 'raw_skills') }}"
+    description: Written by the Python steps (skillpulse/extract.py, tag.py, evaluate.py).
+    tables:
+      - name: job_text
+        description: Full plain-text description, stored once per posting.
+        columns:
+          - name: posting_key
+            tests: [unique, not_null]
+      - name: job_skills
+        description: Rule-based matches, one row per (posting, skill), with the evidence snippet.
+      - name: tag_state
+        description: Which taxonomy version tagged each posting, and whether a requirements section was found.
+      - name: eval_labels
+        description: Skills an LLM reader found in a sample of postings (the evaluation reference).
+      - name: eval_runs
+        description: One row per evaluated posting and model (ok / error).
+  - name: jobpulse
+    schema: "{{ var('jobpulse_schema', 'marts') }}"
+    description: The JobPulse warehouse (github.com/Nino-Prog/jobpulse) - role family, seniority, pay, open/closed.
+    tables:
+      - name: fct_postings
+        columns:
+          - name: posting_key
+            tests: [unique, not_null]

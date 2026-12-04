@@ -1,0 +1,86 @@
+skill,category,pattern,case_sensitive
+Python,Language,\bpython\b,false
+SQL,Language,\bsql\b,false
+Java,Language,\bjava\b(?!\s*script),false
+JavaScript,Language,\bjavascript\b|\bjs\b|\becmascript\b,false
+TypeScript,Language,\btypescript\b,false
+Go,Language,"\b[Gg]olang\b|\bGo\b(?=[\s/,)]+(?:and|or|Rust|Java|Python|C\+\+|Kotlin|developer|engineer|services|microservices|programming|language))|(?<=[,(/] )Go\b|(?<=[,(/])Go\b",true
+Rust,Language,\bRust\b,true
+C++,Language,\bc\+\+|\bcpp\b,false
+C#,Language,\bc#|\.net\b|\bdotnet\b,false
+Scala,Language,\bscala\b,false
+Kotlin,Language,\bkotlin\b,false
+Swift,Language,\bswift\b(?!\s+(?:code|transfer|payments?))|\bSwiftUI\b,false
+Ruby,Language,\bruby\b|\brails\b,false
+PHP,Language,\bphp\b,false
+R,Language,"(?<![\w&])R(?=\s*(?:[,/)]|and\b|or\b|programming|language|studio))|\bRStudio\b",true
+Bash/Shell,Language,\bbash\b|\bshell script,false
+Spark,Data processing,\bspark\b|\bpyspark\b,false
+Kafka,Streaming,\bkafka\b,false
+Flink,Streaming,\bflink\b,false
+Kinesis,Streaming,\bkinesis\b,false
+Airflow,Orchestration,\bairflow\b,false
+Dagster,Orchestration,\bdagster\b,false
+Prefect,Orchestration,\bprefect\b,true
+dbt,Transformation,\bdbt\b,false
+Snowflake,Warehouse,\bsnowflake\b,false
+BigQuery,Warehouse,\bbig\s?query\b,false
+Redshift,Warehouse,\bredshift\b,false
+Databricks,Warehouse,\bdatabricks\b,false
+Delta Lake / Iceberg,Lakehouse,\bdelta lake\b|\biceberg\b|\blakehouse\b,false
+DuckDB,Warehouse,\bduckdb\b,false
+PostgreSQL,Database,\bpostgres(?:ql)?\b,false
+MySQL,Database,\bmysql\b,false
+MongoDB,Database,\bmongo(?:db)?\b,false
+Redis,Database,\bredis\b,false
+Elasticsearch,Database,\belastic\s?search\b|\bopensearch\b,false
+DynamoDB,Database,\bdynamo\s?db\b,false
+Cassandra,Database,\bcassandra\b,false
+ClickHouse,Database,\bclickhouse\b,false
+pandas,Data processing,\bpandas\b,false
+NumPy,Data processing,\bnumpy\b,false
+Excel,Analytics,\bexcel\b(?!\s*(?:in|at)\b)|\bspreadsheets?\b,false
+Tableau,BI,\btableau\b,false
+Power BI,BI,\bpower\s?bi\b,false
+Looker,BI,\blooker\b,false
+AWS,Cloud,\baws\b|\bamazon web services\b,false
+GCP,Cloud,\bgcp\b|\bgoogle cloud\b,false
+Azure,Cloud,\bazure\b,false
+Docker,DevOps,\bdocker\b|\bcontainers?\b,false
+Kubernetes,DevOps,\bkubernetes\b|\bk8s\b|\beks\b|\bgke\b,false
+Terraform,DevOps,\bterraform\b|\binfrastructure as code\b|\biac\b,false
+CI/CD,DevOps,\bci/cd\b|\bcontinuous (?:integration|delivery|deployment)\b|\bgithub actions\b|\bjenkins\b|\bcircleci\b,false
+Git,DevOps,\bgit\b|\bgithub\b|\bgitlab\b,false
+Linux,DevOps,\blinux\b|\bunix\b,false
+Observability,DevOps,\bobservability\b|\bdatadog\b|\bprometheus\b|\bgrafana\b|\bopentelemetry\b,false
+React,Frontend,\breact(?:\.?js)?\b(?!\s+(?:to|quickly|calmly))|\bnext\.?js\b,false
+Vue,Frontend,\bvue(?:\.?js)?\b,false
+Angular,Frontend,\bangular\b,false
+Node.js,Backend,\bnode(?:\.?js)\b|\bnodejs\b,false
+GraphQL,Backend,\bgraphql\b,false
+REST APIs,Backend,\brest(?:ful)?\s*apis?\b|\brest\b(?=\s+services),false
+gRPC,Backend,\bgrpc\b,false
+Microservices,Backend,\bmicro-?services\b,false
+Distributed systems,Backend,\bdistributed systems?\b,false
+Django/Flask/FastAPI,Backend,\bdjango\b|\bflask\b|\bfastapi\b,false
+Spring,Backend,\bspring\s?boot\b|\bspring framework\b,false
+Machine learning,AI/ML,\bmachine learning\b|\bml\b(?!\s*(?:/day|per))|\bdeep learning\b,false
+LLMs / GenAI,AI/ML,\bllms?\b|\blarge language models?\b|\bgen(?:erative)?\s?ai\b|\bgpt\b|\bclaude\b|\bprompt engineering\b,false
+RAG / vector search,AI/ML,\brag\b|\bretrieval[- ]augmented\b|\bvector (?:database|search|store|db)s?\b|\bembeddings?\b,false
+PyTorch,AI/ML,\bpytorch\b|\btorch\b,false
+TensorFlow,AI/ML,\btensorflow\b|\bkeras\b,false
+scikit-learn,AI/ML,\bscikit-learn\b|\bsklearn\b,false
+MLOps,AI/ML,\bmlops\b|\bmlflow\b|\bkubeflow\b|\bsagemaker\b|\bvertex ai\b,false
+Statistics,Analytics,\bstatistic(?:s|al)\b|\bhypothesis testing\b|\bregression\b,false
+A/B testing,Analytics,\ba/b test|\bexperimentation\b,false
+Data modeling,Data practice,\bdata model(?:ing|ling|s)?\b|\bdimensional model|\bstar schema\b|\bkimball\b,false
+ETL/ELT,Data practice,\betl\b|\belt\b|\bdata pipelines?\b,false
+Data quality,Data practice,\bdata quality\b|\bdata validation\b|\bgreat expectations\b|\bdata observability\b|\bmonte carlo\b,false
+Data governance,Data practice,\bdata governance\b|\bdata catalog\b|\blineage\b,false
+Streaming,Streaming,\bstreaming\b|\breal[- ]time data\b|\bevent[- ]driven\b,false
+Salesforce,Business tools,\bsalesforce\b|\bsfdc\b,false
+SAP,Business tools,\bSAP\b,true
+Jira,Business tools,\bjira\b,false
+Figma,Design,\bfigma\b,false
+Security (IAM/SOC2),Security,\biam\b|\bsoc\s?2\b|\bzero trust\b|\bthreat model,false
+Agile/Scrum,Practice,\bagile\b|\bscrum\b,false

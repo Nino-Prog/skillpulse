@@ -1,0 +1,35 @@
+version: 2
+models:
+  - name: mart_skill_demand
+    description: Share of open US postings asking for each skill, per role family and for all tech roles.
+    tests:
+      - unique_combination: {arguments: {columns: [role_family, skill]}}
+    columns:
+      - name: skill
+        tests:
+          - not_null
+          - relationships: {arguments: {to: ref('skill_taxonomy'), field: skill}}
+      - name: share_any
+        tests: [not_null]
+      - name: n_postings
+        tests: [not_null]
+  - name: mart_skill_pay
+    description: Median posted-pay difference with vs. without a skill, within role family x seniority.
+    tests:
+      - unique_combination: {arguments: {columns: [role_family, skill]}}
+  - name: mart_skill_pairs
+    description: Skill pairs asked for together, with lift over chance.
+    tests:
+      - unique_combination: {arguments: {columns: [role_family, skill_a, skill_b]}}
+  - name: mart_skill_weekly
+    description: Weekly share of new postings that mention each skill.
+    tests:
+      - unique_combination: {arguments: {columns: [week, skill]}}
+  - name: mart_extraction_quality
+    description: Precision / recall / F1 of the rule-based matcher against the LLM reader.
+    tests:
+      - unique_combination: {arguments: {columns: [rule, skill]}}
+    columns:
+      - name: rule
+        tests:
+          - accepted_values: {arguments: {values: [anywhere, requirements]}}

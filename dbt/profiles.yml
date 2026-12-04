@@ -1,0 +1,13 @@
+# Postgres over the Unix socket with peer auth locally (no password exists to leak); CI sets the env vars.
+skillpulse:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: "{{ env_var('SKILLPULSE_PGHOST', '/var/run/postgresql') }}"
+      port: "{{ env_var('SKILLPULSE_PGPORT', '5432') | int }}"
+      user: "{{ env_var('SKILLPULSE_PGUSER', env_var('USER', 'postgres')) }}"
+      password: "{{ env_var('SKILLPULSE_PGPASSWORD', '') }}"
+      dbname: "{{ env_var('SKILLPULSE_PGDATABASE', 'jobpulse') }}"
+      schema: skills
+      threads: 4

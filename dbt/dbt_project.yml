@@ -1,0 +1,23 @@
+name: skillpulse
+version: "1.0.0"
+config-version: 2
+profile: skillpulse
+model-paths: ["models"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+target-path: target
+clean-targets: [target, dbt_packages]
+seeds:
+  skillpulse:
+    +schema: skills_staging
+    skill_taxonomy:
+      +column_types: {skill: text, category: text, pattern: text, case_sensitive: boolean}
+models:
+  skillpulse:
+    staging:
+      +schema: skills_staging
+      +materialized: view
+    marts:
+      +schema: skills_marts
+      +materialized: table
