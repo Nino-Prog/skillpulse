@@ -18,7 +18,8 @@ per role family:
 - Pay, at the same seniority: postings mentioning **Rust (+23%)**, machine learning (+10%), distributed systems
   (+8%) and LLMs (+7%) list higher pay. Vue, Agile/Scrum, REST APIs and Node.js are linked to lower posted pay.
   These are correlations, not causes: they describe where the money is, not what a skill is "worth".
-- The matcher scores **F1 ≈ 0.89** against the LLM reader when counting a skill "mentioned anywhere", versus
+- The matcher scores **F1 0.86** (precision 0.81, recall 0.91) against the LLM reader on 155 postings when
+  counting a skill "mentioned anywhere", versus
   0.80 when counting only the requirements section. Responsibilities sections name tools too, so the charts
   use "anywhere".
 
@@ -79,6 +80,8 @@ The pay, role family and seniority columns come from the JobPulse warehouse (`ma
 models without it, load the CI fixture: `python tests/fixtures/make_ci_data.py`.
 
 ## Limits
+- Weakest skills in the evaluation (next taxonomy work): REST APIs (misses phrasings like "APIs"), Excel and
+  "Streaming" (over-match generic words), A/B testing ("experimentation" is too broad).
 - Only companies that use Greenhouse, Ashby or Lever are covered: a tech-company sample, not the whole market.
 - Pay comes from posted ranges (pay-transparency states), so it is "posted pay", not actual compensation.
 - The weekly trend chart fills in as daily history accumulates (first snapshot: Dec 4 2026).

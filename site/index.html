@@ -31,7 +31,7 @@ footer{margin-top:44px;color:var(--muted);font-size:.88rem}
 <h1>SkillPulse</h1>
 <p class="muted">Which skills do US tech companies actually ask for, and which ones come with higher posted pay?
 Read from the full text of every open posting at 238 companies, rebuilt daily.</p>
-<div class="tiles"><div class='tile'><small>Open US postings read</small><b>14,797</b><small>at 238 companies, full text</small></div><div class='tile'><small>Skills tracked</small><b>85</b><small>languages, data, cloud, AI, BI…</small></div><div class='tile'><small>Extraction F1</small><b>0.89</b><small>vs. an LLM reader on 16 postings</small></div><div class='tile'><small>Updated</small><b>Dec 4</b><small>every morning</small></div></div>
+<div class="tiles"><div class='tile'><small>Open US postings read</small><b>14,797</b><small>at 238 companies, full text</small></div><div class='tile'><small>Skills tracked</small><b>85</b><small>languages, data, cloud, AI, BI…</small></div><div class='tile'><small>Extraction F1</small><b>0.86</b><small>vs. an LLM reader on 155 postings</small></div><div class='tile'><small>Updated</small><b>Dec 4</b><small>every morning</small></div></div>
 <div class="filters" role="group" aria-label="Role family"><button data-f='All tech roles' aria-pressed='true'>All tech roles</button><button data-f='Data engineering' aria-pressed='false'>Data engineering</button><button data-f='Analytics &amp; BI' aria-pressed='false'>Analytics &amp; BI</button><button data-f='Data science &amp; ML' aria-pressed='false'>Data science &amp; ML</button><button data-f='Software engineering' aria-pressed='false'>Software engineering</button><button data-f='Platform, DevOps &amp; SRE' aria-pressed='false'>Platform, DevOps &amp; SRE</button><button data-f='Security' aria-pressed='false'>Security</button></div>
 
 <h2>Most requested skills</h2>
@@ -55,14 +55,14 @@ A correlation, not a promise: it says what pays more <i>together</i> with a skil
 <p class="note">Skills come from a rule-based matcher (85 skills, context-aware patterns, unit-tested). To check it, an LLM
 read a stratified random sample of postings and listed the skills the candidate needs; the matcher is scored against
 it. The LLM is a second reader, not ground truth.</p>
-<div class="card scroll"><table><tr><th>Counting rule</th><th>Precision</th><th>Recall</th><th>F1</th></tr><tr><td>Mentioned anywhere</td><td>0.85</td><td>0.94</td><td><b>0.89</b></td></tr><tr><td>Requirements section only</td><td>0.89</td><td>0.74</td><td><b>0.81</b></td></tr></table>
+<div class="card scroll"><table><tr><th>Counting rule</th><th>Precision</th><th>Recall</th><th>F1</th></tr><tr><td>Mentioned anywhere</td><td>0.81</td><td>0.91</td><td><b>0.86</b></td></tr><tr><td>Requirements section only</td><td>0.83</td><td>0.77</td><td><b>0.80</b></td></tr></table>
 <p class="note" style="margin:8px 0 0">"Mentioned anywhere" scores best, so the charts above use it. Hardest skills for the matcher (true/false positives / misses):</p>
-<table><tr><th>Skill</th><th>Precision</th><th>Recall</th><th>F1</th><th>TP/FP/FN</th></tr><tr><td>LLMs / GenAI</td><td>0.333</td><td>1.0</td><td>0.50</td><td>2/4/0</td></tr><tr><td>Machine learning</td><td>0.5</td><td>1.0</td><td>0.67</td><td>3/3/0</td></tr><tr><td>Spark</td><td>0.5</td><td>1.0</td><td>0.67</td><td>3/3/0</td></tr><tr><td>AWS</td><td>1.0</td><td>0.833</td><td>0.91</td><td>5/0/1</td></tr><tr><td>Distributed systems</td><td>1.0</td><td>0.833</td><td>0.91</td><td>5/0/1</td></tr><tr><td>Observability</td><td>1.0</td><td>0.857</td><td>0.92</td><td>6/0/1</td></tr></table></div>
+<table><tr><th>Skill</th><th>Precision</th><th>Recall</th><th>F1</th><th>TP/FP/FN</th></tr><tr><td>REST APIs</td><td>1.0</td><td>0.222</td><td>0.36</td><td>2/0/7</td></tr><tr><td>Excel</td><td>0.333</td><td>1.0</td><td>0.50</td><td>3/6/0</td></tr><tr><td>RAG / vector search</td><td>0.375</td><td>0.75</td><td>0.50</td><td>3/5/1</td></tr><tr><td>Security (IAM/SOC2)</td><td>0.333</td><td>1.0</td><td>0.50</td><td>3/6/0</td></tr><tr><td>Streaming</td><td>0.353</td><td>1.0</td><td>0.52</td><td>6/11/0</td></tr><tr><td>A/B testing</td><td>0.417</td><td>0.882</td><td>0.57</td><td>15/21/2</td></tr></table></div>
 
 <footer>How it works: a Python extractor stores the full text of each new posting from ~250 public Greenhouse, Ashby and
 Lever job boards; a regex taxonomy (a dbt seed) tags skills and flags whether each sits in the requirements section;
 dbt models join them to the <a href="../jobpulse/">JobPulse</a> warehouse (role family, seniority, posted pay) and
-test every mart; an LLM spot-checks the matcher; this page is generated from the marts. Built 2026-12-04 14:02 UTC.
+test every mart; an LLM spot-checks the matcher; this page is generated from the marts. Built 2026-12-04 14:43 UTC.
 Code: <a href="https://github.com/Nino-Prog/skillpulse">github.com/Nino-Prog/skillpulse</a> · Data: <a href="data.json">data.json</a></footer>
 </main><div class="tip" id="tip"></div>
 <script>
