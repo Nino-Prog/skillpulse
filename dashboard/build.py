@@ -36,7 +36,8 @@ def fetch():
         pairs = q(cur, """select role_family f, skill_a a, skill_b b, n_together n, share_together::float sh,
                                  lift::float l from (
                             select *, row_number() over (partition by role_family order by n_together desc) rn
-                            from skills_marts.mart_skill_pairs) x where rn <= 10 order by role_family, n_together desc""")
+                            from skills_marts.mart_skill_pairs) x
+                     where rn <= 10 order by role_family, n_together desc""")
         quality = q(cur, """select rule, skill, tp, fp, fn, precision::float p, recall::float r, f1::float f1,
                                    n_postings_evaluated ne
                             from skills_marts.mart_extraction_quality order by rule, skill""")

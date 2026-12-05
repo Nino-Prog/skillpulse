@@ -3,3 +3,7 @@ target-version = "py312"
 [lint]
 select = ["E", "F", "W", "B"]
 ignore = ["E731"]
+
+[lint.per-file-ignores]
+# The dashboard's HTML/CSS/JS template is minified inline; wrapping it would change the page.
+"dashboard/build.py" = ["E501"]

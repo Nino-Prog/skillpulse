@@ -103,8 +103,10 @@ def run(n_scale=1.0, pause=4.5):
             labels = None
         with conn, conn.cursor() as cur:
             if labels is not None:
-                psycopg2.extras.execute_values(cur, "insert into raw_skills.eval_labels (posting_key, skill, model) "
-                                                    "values %s on conflict do nothing", [(pk, s, MODEL) for s in labels])
+                psycopg2.extras.execute_values(
+                    cur, "insert into raw_skills.eval_labels (posting_key, skill, model) values %s "
+                         "on conflict do nothing",
+                    [(pk, s, MODEL) for s in labels])
                 ok += 1
             cur.execute("insert into raw_skills.eval_runs (posting_key, model, taxonomy_ver, n_labels, ok, error) "
                         "values (%s,%s,%s,%s,%s,%s) on conflict (posting_key, model) do update set "
